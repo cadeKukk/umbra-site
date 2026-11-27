@@ -4,7 +4,7 @@ The website for Umbra, a DNS firewall for iPhone that blocks tracker domains on 
 
 Live at [umbra-site-ecru.vercel.app](https://umbra-site-ecru.vercel.app).
 
-![The Umbra landing page with the six slabs assembled into one white cube, labelled Protected](docs/screenshots/home.png)
+![The hero while scrolling: six gray slabs close into one white cube, the label goes from Off to Assembling to Protected, and the tagline appears](docs/screenshots/hero-assemble.gif)
 
 ## What's on the page
 
@@ -31,7 +31,7 @@ The page at phone width, then two screenshots from the iPhone app:
   <img src="img/apps-detail.png" width="260" alt="The iPhone app's detail screen for one app, listing its trackers with a switch on each">
 </p>
 
-The page screenshots are captures of this repository in headless Chrome at 2x, taken on 2026-11-08.
+The page screenshots are captures of this repository in headless Chrome at 2x, taken on 2026-11-08. The animation at the top is the hero scrolled from start to end in headless Chrome at 1280x720 on 2026-11-27, at an even pace and scaled to 800 px wide; on the site the visitor's scrolling sets the pace.
 
 ## How "Ask it yourself" works
 
