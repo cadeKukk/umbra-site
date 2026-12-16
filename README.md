@@ -33,6 +33,23 @@ The page at phone width, then two screenshots from the iPhone app:
 
 The page screenshots are captures of this repository in headless Chrome at 2x, taken on 2026-11-08. The animation at the top is the hero scrolled from start to end in headless Chrome at 1280x720 on 2026-11-27, at an even pace and scaled to 800 px wide; on the site the visitor's scrolling sets the pace.
 
+## Using the demo phone
+
+<img src="docs/screenshots/phone-demo.gif" width="300" alt="The demo phone in use: the cube is tapped off and on, api.weatherly.app is blocked from the Weatherly app's page, the new rule shows in Settings, and the Log then marks api.weatherly.app as Blocked by rule">
+
+The phone in section 03 is a small simulation. While it is on screen it makes up a lookup every 0.9 seconds (2.4 with reduced motion), and what you tap changes how the next ones are answered.
+
+| Tab | What you can do |
+| --- | --- |
+| Shield | Tap the cube to turn protection off. The lookups and both counters stop until you turn it back on. |
+| Log | Watch lookups arrive, each marked Allowed, Blocked by list or Blocked by rule. "Blocked only" filters them. |
+| Apps | Open an app to see the domains it contacts. Switching a tracker off allows it for every app; switching one of the app's own domains on adds a block rule. |
+| Settings | See your rules and pick a resolver. The resolver choice is display only. |
+
+The Import button does nothing in the demo, and a reload resets everything. On a wide screen, scrolling through the section also steps through the tabs.
+
+The recording is this page in headless Chrome on 2026-12-16. The blue dot marking each tap was added for the recording, and a 7-second wait for the last lookup was cut.
+
 ## How "Ask it yourself" works
 
 ```mermaid
