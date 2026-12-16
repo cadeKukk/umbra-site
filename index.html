@@ -762,6 +762,7 @@
     views.forEach((v, j) => v.classList.toggle('on', j === i));
     tabBtns.forEach((b, j) => b.setAttribute('aria-selected', j === i));
     tabCopy.forEach((li, j) => li.classList.toggle('on', j === i));
+    if (i === 1) renderLog();
     if (i === 2) renderApps();
   }
   function renderShield() {
@@ -791,7 +792,7 @@
       el.innerHTML = `<div class="p-detail"><button class="p-back" data-back><span class="chev">‹</span><span class="ic" style="background:${a.c}">${a.name[0]}</span><span><div class="nm">${a.name}</div><div class="bid">${a.id}</div></span></button>
         <p class="p-note">${n ? `${n} of ${m} domains this app contacted in the last seven days are trackers. Blocking one blocks it for every app.` : `None of the ${m} domains this app contacted are trackers.`}</p>
         ${n ? `<div class="p-gh">Trackers · ${n}</div>` + a.tr.map(([d, o, own]) => `<div class="p-dom"><div><div class="d">${d}</div><div class="o">${o}<i>${own ? 'RULE' : 'UMBRA'}</i></div></div><button class="sw" role="switch" aria-checked="${!ps.allowed.has(d)}" aria-label="Block ${d} for every app" data-dom="${d}"></button></div>`).join('') : ''}
-        <div class="p-gh">Other domains · ${a.own.length}</div>${a.own.map(d => `<div class="p-dom"><div><div class="d">${d}</div><div class="o">${a.name}</div></div><button class="sw" role="switch" aria-checked="false" aria-label="Block ${d} for every app" data-dom="${d}" data-own></button></div>`).join('')}</div>`;
+        <div class="p-gh">Other domains · ${a.own.length}</div>${a.own.map(d => `<div class="p-dom"><div><div class="d">${d}</div><div class="o">${a.name}</div></div><button class="sw" role="switch" aria-checked="${ps.rules.some(([r]) => r === d)}" aria-label="Block ${d} for every app" data-dom="${d}" data-own></button></div>`).join('')}</div>`;
     } else {
       const sorted = APPS.slice().sort((x, y) => trackerCount(y) - trackerCount(x));
       el.innerHTML = `<div class="vh"><span>Apps</span><button class="pchip" type="button" tabindex="-1">Import</button></div>` + sorted.map(a => { const n = trackerCount(a); return `<button class="p-app" data-app="${a.id}"><span class="ic" style="background:${a.c}">${a.name[0]}</span><span><div class="nm">${a.name}</div><div class="bid">${a.id}</div></span><span class="tc${n ? '' : ' zero'}">${n}<small>${n === 1 ? 'TRACKER' : 'TRACKERS'}</small></span><span class="chev">›</span></button>`; }).join('') + `<p class="p-foot">From Apple's App Privacy Report, the only per-app network data iOS provides. Blocking a domain here blocks it for every app.</p>`;
